@@ -1,0 +1,94 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: rgb(70, 152, 152);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+/* Game Board Styling for Responsiveness */
+.game-board {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    /* Mobile-first approach: Use vw for size */
+    width: 90vw; 
+    max-width: 300px; /* Max size for larger screens */
+    height: 90vw; 
+    max-height: 300px;
+    margin: 20px auto;
+    background-color: #333; 
+    border: 5px solid #61dafb;
+    padding:5px;
+    border-radius: 20px ;
+    box-shadow: 0px 0px 30px rgb(115, 147, 153);
+}
+
+.cell {
+    /* Make cells square by setting equal height/width (or using aspect-ratio if supported) */
+    width: 100%;
+    height: 100%;
+    border: 2px solid #1d959e;
+    border-radius: 10px 10px 10px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4em; /* Large font size for visibility on mobile */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    user-select: none; /* Prevents text selection on tap */
+}
+
+.cell:hover:not([data-player]) {
+    background-color: #434141;
+}
+
+/* Specific border removal for classic look */
+.game-board > .cell:nth-child(3n) { border-right: none; }
+.game-board > .cell:nth-child(3n + 1) { border-left: none; }
+.game-board > .cell:nth-child(n):nth-child(-n+3) { border-top: none; }
+.game-board > .cell:nth-child(n+7) { border-bottom: none; }
+
+
+/* Text Styles */
+h1 {
+    color: #0f1011;
+}
+
+#game-message {
+    font-size: 1.5em;
+    margin: 19px 0;
+    min-height: 1.5em; /* Keep layout stable */
+    color: #121212;
+}
+
+/* Reset Button Style */
+#reset-button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+   background-color: #3d4041;
+    color: #e5e7ec;
+    transition: background-color 0.2s;
+}
+
+#reset-button:hover {
+    background-color: rgb(40, 108, 108);
+   
+}
+
+/* Winner styling (optional) */
+.winning-cell {
+    background-color: #4CAF50 !important; /* Green highlight for winning cells */
+    color: white;
+}
